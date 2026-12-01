@@ -33,7 +33,6 @@ Notes:
 API guide: ../../resources/bgs-api.md
 
 Status: Tested on a sample area.
-Reviewed by: ____________   Date: ____________
 
 Data: contains British Geological Survey materials (c) UKRI. Check the BGS
 terms of use before re-publishing logs, and keep downloads reasonable.

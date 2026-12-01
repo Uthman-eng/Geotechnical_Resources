@@ -11,7 +11,6 @@ Common fixes if it fails:
     4. pip install --upgrade pyautocad comtypes
 
 Status: Not tested in AutoCAD since it was tidied.
-Reviewed by: ____________   Date: ____________
 """
 
 from pyautocad import Autocad

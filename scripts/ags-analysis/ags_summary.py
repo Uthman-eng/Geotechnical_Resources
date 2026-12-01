@@ -16,7 +16,6 @@ AGS4 groups and headings: https://www.ags.org.uk/data-format/ags4-data-format/
 python-ags4: https://gitlab.com/ags-data-format-wg/ags-python-library
 
 Status: Tested on sample data.
-Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path

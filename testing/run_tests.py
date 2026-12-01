@@ -227,7 +227,6 @@ class TestRepo(unittest.TestCase):
                 source = path.read_text(encoding="utf-8")
                 doc = ast.get_docstring(ast.parse(source)) or ""
                 self.assertIn("Status:", doc)
-                self.assertIn("Reviewed by:", doc)
                 if path.name != "check_autocad_connection.py":  # nothing to set
                     self.assertIn(" SETTINGS ", source)
 

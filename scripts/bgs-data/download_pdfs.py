@@ -17,7 +17,6 @@ Usage:
 Needs: standard Python only
 
 Status: Tested on one link.
-Reviewed by: ____________   Date: ____________
 """
 
 import re

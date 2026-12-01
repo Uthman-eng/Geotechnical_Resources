@@ -38,7 +38,6 @@ pyautocad docs: https://pyautocad.readthedocs.io/
 AutoCAD docs:   https://help.autodesk.com/view/OARX/2025/ENU/
 
 Status: Tested with a fake AutoCAD, not the real one.
-Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path

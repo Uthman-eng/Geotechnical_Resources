@@ -19,7 +19,6 @@ Notes:
     2. The conversion can be 2-4 m out (see ../../resources/python-libraries.md).
 
 Status: Tested on sample data.
-Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path
