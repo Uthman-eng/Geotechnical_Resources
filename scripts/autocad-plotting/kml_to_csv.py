@@ -10,7 +10,16 @@ The output CSV can be fed straight into plot_points_to_autocad.py.
 Usage:
     1. Export your points from Google Earth: right-click folder > "Save Place As" > .kml
     2. Edit the SETTINGS block below.
-    3. Run:  python kml_to_csv.py
+    3. Run from inside this folder:  python kml_to_csv.py
+
+Needs: pip install geopandas pandas pyproj
+
+Notes:
+    1. Must be .kml, not .kmz. Lines and polygons are skipped.
+    2. The conversion can be 2-4 m out (see ../../resources/python-libraries.md).
+
+Status: Tested on sample data.
+Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path
@@ -22,7 +31,7 @@ from pyproj import Transformer
 # ============================== SETTINGS ==============================
 # Edit these values for your project.
 
-INPUT_KML = "examples/sample_locations.kml"    # <-- path to your .kml file
+INPUT_KML = "path/to/your_points.kml"         # <-- path to your .kml file
 OUTPUT_CSV = "outputs/points_from_kml.csv"        # <-- where to save the CSV
 
 # Coordinate system to convert to. 27700 = British National Grid (OSGB36).

@@ -5,10 +5,13 @@ Run this first if plot_points_to_autocad.py fails to connect.
 Open AutoCAD with a drawing before running:  python check_autocad_connection.py
 
 Common fixes if it fails:
-    - AutoCAD must be the full version (AutoCAD LT has no COM API).
-    - Run Python and AutoCAD as the same user (both normal, or both "as admin").
-    - Click into the AutoCAD window and press Esc so no command is in progress.
-    - pip install --upgrade pyautocad comtypes
+    1. AutoCAD must be the full version (AutoCAD LT has no COM API).
+    2. Run Python and AutoCAD as the same user (both normal, or both "as admin").
+    3. Click into the AutoCAD window and press Esc so no command is in progress.
+    4. pip install --upgrade pyautocad comtypes
+
+Status: Not tested in AutoCAD since it was tidied.
+Reviewed by: ____________   Date: ____________
 """
 
 from pyautocad import Autocad

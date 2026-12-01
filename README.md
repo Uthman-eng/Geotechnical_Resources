@@ -1,88 +1,109 @@
 # Geotechnical Resources
 
-A growing collection of Python tools and reference notes for ground engineering.
+A quick scripting and resource library of digital tools for ground engineering (GE) practitioners: APIs, data sources, Python libraries and short scripts. UK-focused.
 
-## Purpose
+Basic knowledge of Python and the terminal is helpful.
 
-Desk studies and ground investigation (GI) involve a lot of repetitive work: typing coordinates into CAD, scrolling through AGS files, and downloading borehole logs one at a time. I have created some scripts, and i will use this repo as a collections of small scripts and resources i found to be helpful.
+## APIs and data
 
-The aim is for these to be used as a resource and templates.
-
-You don't need to be a programmer, however basic knowledge on python and the terminal is helpful. Each script has a **"SETTINGS block"** at the top to explain the code, and change the values marked `# <--` and run it to your project needs.
-
-## What I've mainly used it for
-
-| Task | Tool |
+| Resource | What you get |
 |---|---|
-| Plotting Google Earth (KML) points into AutoCAD | [AutoCAD plotting](tools/autocad-plotting/README.md) |
-| Plotting a list of coordinates (BH/TP locations) into AutoCAD | [AutoCAD plotting](tools/autocad-plotting/README.md) |
-| Quick look at AGS data: which groups exist and what's in them | [AGS analysis](tools/ags-analysis/README.md) |
-| Getting every BGS borehole log in a site area as one PDF | [BGS data](tools/bgs-data/README.md) |
+| BGS OGC API [\[1\]][1] ([guide](resources/bgs-api.md)) | Boreholes, AGS index, geology, landslides, mine plans |
+| BGS GeoIndex [\[2\]][2] | Map viewer: boreholes, geology and other layers |
+| BGS Geology Viewer [\[3\]][3] | Map viewer: bedrock and superficial geology |
+| DEFRA Survey Data [\[4\]][4] | LiDAR for England |
+| AGS4 data format [\[5\]][5] | Meaning of every AGS group and heading |
+| Grid Reference Finder [\[6\]][6] | Quick coordinate checks |
 
-## Repo layout
+**Quick start:** open this in a browser to download BGS borehole records as a CSV. Change the `bbox` (west, south, east, north in lat/long) to your area.
 
 ```
-Geotechnical_Resources/
-├── README.md            <- you are here
-├── LICENSE
-├── requirements.txt     <- Python libraries to install
-├── docs/                <- reference notes
-├── tools/               <- my scripts + simple tools (lightly checked)
-│   └── <tool-name>/
-│       ├── README.md
-│       ├── *.py         <- python scripts
-│       └── examples/    <- sample data and notebooks
-└── unchecked/           <- mostly AI-written, NOT yet reviewed
-    └── <tool-name>/     <- same layout as tools/
+https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items?f=csv&limit=100&bbox=-1.47,53.27,-1.37,53.29
 ```
 
-## Contents
+## Python libraries
 
-**Tools**
-- [AutoCAD plotting](tools/autocad-plotting/README.md): KML or CSV coordinates -> AutoCAD
-- [AGS analysis](tools/ags-analysis/README.md): AGS4 file -> groups and a preview of the key data
-- [BGS data](tools/bgs-data/README.md): site area -> BGS borehole list and logs as PDF
+Short examples are in [Python libraries](resources/python-libraries.md).
 
-**Unchecked** ([what this means](unchecked/README.md))
-- [AGS detailed analysis](unchecked/ags-analysis/README.md): strata summary, SPT by stratum, N vs depth plot, Excel
+| Task | Library |
+|---|---|
+| Convert coordinates | pyproj [\[7\]][7] |
+| Google Earth (KML) and GIS data | GeoPandas [\[8\]][8] |
+| AGS data | python-ags4 [\[9\]][9] |
+| AutoCAD (Windows) | pyautocad [\[10\]][10], AutoCAD docs [\[11\]][11] |
+| DXF, KML output, web maps, geotechnical calcs, Excel | [Other libraries](resources/python-libraries.md#other-useful-libraries) |
 
-**Reference notes**
-- [Python resources](docs/python-resources.md): useful libraries, with short examples
-- [BGS API guide](docs/bgs-api.md): how to get BGS data for any area
+## Script library
 
-## Getting started
+Instructions are at the top of each script. Change the values marked `# <--` in the **SETTINGS block** to your project needs.
 
-1. Install [Python](https://www.python.org/downloads/) 3.9 or newer
-2. Download this repo.
-3. Install the libraries:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Open a tool folder, read its README, edit the SETTINGS block and run the script **from inside that folder**:
-   ```bash
-   cd tools/bgs-data
-   python bgs_borehole_search.py
-   ```
+| Script | What it does |
+|---|---|
+| [bgs_borehole_search.py](scripts/bgs-data/bgs_borehole_search.py) | Site area -> BGS borehole list and logs as one PDF |
+| [download_pdfs.py](scripts/bgs-data/download_pdfs.py) | List of links -> PDFs |
+| [kml_to_csv.py](scripts/autocad-plotting/kml_to_csv.py) | Google Earth KML -> CSV with eastings/northings |
+| [plot_points_to_autocad.py](scripts/autocad-plotting/plot_points_to_autocad.py) | CSV of coordinates -> AutoCAD |
+| [check_autocad_connection.py](scripts/autocad-plotting/check_autocad_connection.py) | Test the Python to AutoCAD connection |
+| [ags_summary.py](scripts/ags-analysis/ags_summary.py) | AGS4 file -> groups and a preview of the key data |
+
+Blank templates to fill in: [points CSV](scripts/autocad-plotting/templates/points_template.csv) (opens in Excel), [links list](scripts/bgs-data/templates/links_template.txt).
+
+To run a script, install Python [\[12\]][12] 3.9 or newer and download this repo, then:
+
+```bash
+pip install -r requirements.txt
+cd scripts/bgs-data
+python bgs_borehole_search.py
+```
+
+## Testing
+
+[run_tests.py](testing/run_tests.py) checks that the scripts run and their results make sense, using fictional data. It needs Python 3.10 or newer.
+
+```bash
+python testing/run_tests.py
+```
 
 ## Plans
 
-This repo will grow over time. Planned areas:
-- More tools for routine desk study and GI tasks
+- More scripts for routine desk study and GI tasks
 - More AGS analysis, e.g. lab test results
-- More reference notes on useful libraries and data sources
+- More APIs, libraries and data sources
 
-## AI-assisted code
+## How this was made
 
-Some code in this repo was written or restructured with AI (Claude):
-- **[`tools/`](tools/)**: my own scripts, plus simple tools tidied or written with AI. Lightly checked: tested on the example data, not fully reviewed.
-- **[`unchecked/`](unchecked/README.md)**: larger additions mostly written by AI and **not yet reviewed**. They move to `tools/` once they've been checked.
-
-Each tool README has a **Review status** table showing who wrote each file and whether it has been reviewed.
+A mix of my own work and AI. The ideas, original notes and first versions of most scripts are mine, based on tools I have used in practice. Claude Code was used to restructure and extend them, tidy the documentation and write the tests. It also wrote `bgs_borehole_search.py` and `ags_summary.py` from my API notes and AGS notebook.
 
 ## Disclaimer
 
 These tools are provided 'as-is' and are not checked or certified software. **Always check the outputs** against the original data. Third-party data (e.g. BGS) remains subject to its owner's terms.
 
-## Licence
+[MIT licence](LICENSE)
 
-[MIT](LICENSE)
+## References
+
+1. [BGS OGC API: list of collections][1]
+2. [BGS GeoIndex Onshore][2]
+3. [BGS Geology Viewer][3]
+4. [DEFRA Survey Data][4]
+5. [AGS4 data format standard][5]
+6. [Grid Reference Finder][6]
+7. [pyproj documentation][7]
+8. [GeoPandas documentation][8]
+9. [python-ags4 source and documentation][9]
+10. [pyautocad documentation][10]
+11. [AutoCAD developer documentation][11]
+12. [Python downloads][12]
+
+[1]: https://ogcapi.bgs.ac.uk/collections
+[2]: https://www.bgs.ac.uk/map-viewers/geoindex-onshore/
+[3]: https://www.bgs.ac.uk/map-viewers/bgs-geology-viewer/
+[4]: https://environment.data.gov.uk/survey
+[5]: https://www.ags.org.uk/data-format/ags4-data-format/
+[6]: https://gridreferencefinder.com/
+[7]: https://pyproj4.github.io/pyproj/stable/
+[8]: https://geopandas.org/
+[9]: https://gitlab.com/ags-data-format-wg/ags-python-library
+[10]: https://pyautocad.readthedocs.io/
+[11]: https://help.autodesk.com/view/OARX/2025/ENU/
+[12]: https://www.python.org/downloads/

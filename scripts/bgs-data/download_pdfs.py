@@ -5,14 +5,19 @@ Handy for BGS borehole scan links copied from the BGS GeoIndex / Onshore
 Borehole Index, or any other list of report links.
 (To search an area and download automatically, use bgs_borehole_search.py.)
 
-links.txt format:
+Links file format:
     # lines starting with # are ignored
     https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/212929
     https://example.com/some/report.pdf
 
 Usage:
-    1. Paste your links into examples/links.txt (or point LINKS_FILE at your own file).
-    2. Run:  python download_pdfs.py
+    1. Paste your links into templates/links_template.txt (or point LINKS_FILE at your own file).
+    2. Run from inside this folder:  python download_pdfs.py
+
+Needs: standard Python only
+
+Status: Tested on one link.
+Reviewed by: ____________   Date: ____________
 """
 
 import re
@@ -23,7 +28,7 @@ from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 
 # ============================== SETTINGS ==============================
-LINKS_FILE = "examples/links.txt"         # <-- text file of URLs, one per line
+LINKS_FILE = "templates/links_template.txt"  # <-- text file of URLs, one per line
 OUTPUT_FOLDER = "outputs/downloaded_pdfs"  # <-- where PDFs are saved
 DELAY_SECONDS = 0.5                        # pause between downloads
 # =====================================================================

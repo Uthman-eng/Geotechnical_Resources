@@ -1,5 +1,5 @@
 """
-High-level summary of an AGS4 ground investigation data file.
+High-level summary of an AGS4 ground investigation data file (AGS4 only, not AGS3).
 
 What it does:
     1. Lists every group (table) in the file with its number of data rows
@@ -7,13 +7,16 @@ What it does:
        shows the headings, units and first few rows - or "not in file"
     3. Optionally prints every group in full
 
-For more detailed analysis (strata summary, SPT by stratum, plots, exports)
-see ../../unchecked/ags-analysis/  (AI-written, not yet reviewed).
-
 Usage:
     1. pip install python-ags4 pandas
     2. Edit the SETTINGS block below.
-    3. Run:  python ags_summary.py
+    3. Run from inside this folder:  python ags_summary.py
+
+AGS4 groups and headings: https://www.ags.org.uk/data-format/ags4-data-format/
+python-ags4: https://gitlab.com/ags-data-format-wg/ags-python-library
+
+Status: Tested on sample data.
+Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path
@@ -22,7 +25,7 @@ import pandas as pd
 from python_ags4 import AGS4
 
 # ============================== SETTINGS ==============================
-AGS_FILE = "examples/sample.ags"   # <-- path to your .ags file
+AGS_FILE = "path/to/your_file.ags"   # <-- path to your .ags file
 
 PREVIEW_ROWS = 5           # data rows to show for each key group
 PRINT_ALL_GROUPS = False   # True = print every group in full

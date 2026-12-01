@@ -10,7 +10,10 @@ Reads a CSV of point names + coordinates and, for each point, draws any of:
 Works with:
     - eastings/northings already in British National Grid  (INPUT_CRS = "EPSG:27700")
     - lat/long from Google Earth / GPS                       (INPUT_CRS = "EPSG:4326")
-    - the CSV made by kml_to_csv.py, ags_summary.py or bgs_borehole_search.py
+    - CSVs made by the other scripts, using these columns:
+        kml_to_csv.py             Name,      easting,   northing
+        bgs_borehole_search.py    reference, easting,   northing
+        AGS LOCA group            LOCA_ID,   LOCA_NATE, LOCA_NATN
 
 Requirements:
     - Windows with AutoCAD (full AutoCAD, not LT - LT has no COM/ActiveX API)
@@ -22,7 +25,20 @@ Set DRY_RUN = True to test the CSV / coordinates without AutoCAD (works on Mac/L
 Usage:
     1. Edit the SETTINGS block below.
     2. Open your drawing in AutoCAD.
-    3. Run:  python plot_points_to_autocad.py
+    3. Run from inside this folder:  python plot_points_to_autocad.py
+    4. In AutoCAD, type ZOOM > E to see the points.
+
+If it goes wrong:
+    1. Points far from site - check INPUT_CRS.
+    2. Can't connect - run check_autocad_connection.py.
+    3. Lat/long input can be 2-4 m out after conversion - use surveyed
+       coordinates for setting out.
+
+pyautocad docs: https://pyautocad.readthedocs.io/
+AutoCAD docs:   https://help.autodesk.com/view/OARX/2025/ENU/
+
+Status: Tested with a fake AutoCAD, not the real one.
+Reviewed by: ____________   Date: ____________
 """
 
 from pathlib import Path
@@ -32,7 +48,7 @@ import pandas as pd
 # ============================== SETTINGS ==============================
 # Edit these values for your project.
 
-INPUT_CSV = "examples/sample_points_bng.csv"   # <-- your CSV of points
+INPUT_CSV = "templates/points_template.csv"    # <-- your CSV of points (copy the template, opens in Excel)
 
 # Column names in your CSV
 NAME_COLUMN = "Name"       # <-- e.g. "LOCA_ID", "Name", "BH"

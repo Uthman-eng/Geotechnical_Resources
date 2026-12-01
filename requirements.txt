@@ -3,8 +3,6 @@ pandas
 pyproj
 geopandas
 python-ags4
-matplotlib
-openpyxl
 pypdf
 
 # Notebooks (optional)

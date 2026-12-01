@@ -1,8 +1,4 @@
 """
-Written with AI (Claude) from the BGS API notes in docs/bgs-api.md.
-Lightly checked: tested on a sample area, not fully reviewed.
-Reviewed by: ____________   Date: ____________
-
 Find every BGS borehole record in an area and download the scanned logs as PDFs.
 
 Uses the free British Geological Survey OGC API (https://ogcapi.bgs.ac.uk):
@@ -22,11 +18,22 @@ into AutoCAD with ../autocad-plotting/plot_points_to_autocad.py
 
 Usage:
     1. Edit the SETTINGS block below (at minimum: BBOX).
-    2. Run:  python bgs_borehole_search.py
+    2. Run from inside this folder:  python bgs_borehole_search.py
+    3. Results are saved in OUTPUT_FOLDER.
 
-Only the Python standard library is needed, except:
-    - pyproj  if you give the area in eastings/northings (BBOX_CRS = "EPSG:27700")
-    - pypdf   if MERGE_PDFS = True
+Needs: pip install pyproj pypdf
+    (pyproj only for an area in eastings/northings, pypdf only for MERGE_PDFS)
+
+Notes:
+    1. An E/N area is converted to a slightly larger lat/long box, so a few
+       holes just outside it may be included.
+    2. Records with scan_url "Not Available" have no PDF to download.
+    3. Start with a small area - cities can have thousands of records.
+
+API guide: ../../resources/bgs-api.md
+
+Status: Tested on a sample area.
+Reviewed by: ____________   Date: ____________
 
 Data: contains British Geological Survey materials (c) UKRI. Check the BGS
 terms of use before re-publishing logs, and keep downloads reasonable.
@@ -142,7 +149,7 @@ def download_pdf(url, path):
 def download_scans(rows, folder):
     """Download each borehole's scanned log. Returns [(label, path), ...]."""
     folder.mkdir(parents=True, exist_ok=True)
-    with_scans = [r for r in rows if r.get("scan_url")]
+    with_scans = [r for r in rows if str(r.get("scan_url")).startswith("http")]  # else "Not Available"
     print(f"\n{len(with_scans)} of {len(rows)} boreholes have a scanned log.")
     if len(with_scans) > MAX_DOWNLOADS:
         print(f"Only downloading the first {MAX_DOWNLOADS} (increase MAX_DOWNLOADS for more).")
@@ -170,14 +177,16 @@ def merge_pdfs(items, out_path):
     from pypdf import PdfWriter
 
     writer = PdfWriter()
+    merged = 0
     for label, path in items:
         try:
             writer.append(str(path), outline_item=label)
+            merged += 1
         except Exception as e:
             print(f"  could not add {path.name}: {e}")
     with open(out_path, "wb") as f:
         writer.write(f)
-    print(f"-> merged {len(items)} logs into {out_path}")
+    print(f"-> merged {merged} logs into {out_path}")
 
 
 def main():

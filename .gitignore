@@ -222,6 +222,9 @@ __marimo__/
 # ---- Geotechnical_Resources ----
 # Script outputs (generated - don't commit)
 outputs/
-# Keep real project data out of the repo - use sample_data/ with fictional data only
+# Local working files
+CLAUDE.md
+feature.md
+# Keep real project data out of the repo - fictional data only
 *.dwg
 *.bak
